@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: likith
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: likith
+  template:
+    metadata:
+      labels:
+        app: likith
+    spec:
+      containers:
+        - name: zomato
+          image: likithsaib/myweb1:app
+          ports:
+            - containerPort: 8080
+

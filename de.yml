@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: myde
+spec:
+  selector:
+    matchLabels:
+      watch: live
+  template:
+    metadata:
+      labels:
+        watch: live
+    spec:
+      containers:
+      - name: daemonpod
+        image: busybox
+        command: ["/bin/sh", "-c"]
+        args:
+          - while true; do echo "pod is running fine $(hostname)"; sleep 10; done

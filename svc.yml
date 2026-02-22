@@ -1,0 +1,13 @@
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: llb
+spec:
+  type: LoadBalancer
+  selector:
+    app: zomato
+  ports:
+    - name: h-y
+      port: 80
+      targetPort: 3000

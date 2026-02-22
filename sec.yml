@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: db-secret
+data:
+  USERNAME: "TGlraXRoc2FpQHRjcy5jb20="
+  PASSWORD: "TGlraXRo"
+

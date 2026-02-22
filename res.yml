@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: backend-r
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      tier: backend
+  template:
+    metadata:
+      labels:
+        tier: backend
+    spec:
+      containers:
+        - name: zomato
+          image: likithsai/mydep:zomato
+          ports:
+            - containerPort: 3000
